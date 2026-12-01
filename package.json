@@ -79,7 +79,7 @@
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.73.0",
     "angular-eslint": "^22.8.0",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
     "git-describe": "^4.1.1",
