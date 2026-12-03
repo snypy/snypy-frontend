@@ -51,7 +51,7 @@
     "monaco-editor": "^0.58.0",
     "ngx-clipboard": "^16.0.0",
     "ngx-markdown": "^22.1.1",
-    "ngx-monaco-editor-v2": "^22.0.5",
+    "ngx-monaco-editor-v2": "^22.0.6",
     "ngx-pipes": "^3.2.2",
     "ngx-scrollbar": "^19.1.5",
     "ngx-toastr": "^20.0.5",
