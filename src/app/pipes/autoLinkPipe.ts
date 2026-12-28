@@ -1,46 +1,47 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
+/**
+ * Escapes the text and turns URLs into links. The result is a plain string on purpose, so that
+ * Angular sanitizes it when it is bound to innerHTML.
+ */
 @Pipe({ name: 'autolink', standalone: false })
 export class AutoLinkPipe implements PipeTransform {
-  // URL pattern that matches most common URL formats
-  private urlRegex = /(https?:\/\/[^\s]+)/g;
-
-  constructor(private sanitizer: DomSanitizer) {}
-
-  transform(text: string, maxUrlLength = 25): SafeHtml {
+  transform(text: string, maxUrlLength = 25): string {
     if (!text) {
       return '';
     }
 
-    // Replace URLs with HTML links and shorten the displayed text
-    const linkedText = text.replace(this.urlRegex, url => {
-      // Create a shortened version of the URL for display
-      let displayUrl = url;
-      if (url.length > maxUrlLength) {
-        // Keep the first part and the domain, truncate the middle
-        const urlObj = new URL(url);
-        const domain = urlObj.hostname;
-        const protocol = urlObj.protocol + '//';
+    return text
+      .split(/(https?:\/\/[^\s"'<>`]+)/g)
+      .map((part, index) => (index % 2 ? this.createLink(part, maxUrlLength) : this.escape(part)))
+      .join('');
+  }
 
-        // Calculate how much space we have left after protocol and domain
-        const remainingSpace = maxUrlLength - protocol.length - domain.length - 3; // 3 for "..."
+  private createLink(url: string, maxUrlLength: number): string {
+    const href = this.escape(url);
+    return `<a href="${href}" title="${href}" target="_blank">${this.escape(this.shorten(url, maxUrlLength))}</a>`;
+  }
 
-        if (remainingSpace > 5) {
-          // We have enough space to show some of the path
-          const path = urlObj.pathname + urlObj.search + urlObj.hash;
-          const pathStart = path.substring(0, Math.min(remainingSpace, path.length));
-          displayUrl = `${protocol}${domain}${pathStart}...`;
-        } else {
-          // Not enough space, just show protocol and domain
-          displayUrl = `${protocol}${domain}...`;
-        }
-      }
+  private shorten(url: string, maxUrlLength: number): string {
+    if (url.length <= maxUrlLength) {
+      return url;
+    }
 
-      return `<a href="${url}" title="${url}" target="_blank">${displayUrl}</a>`;
-    });
+    let parsed: URL;
+    try {
+      parsed = new URL(url);
+    } catch {
+      return `${url.slice(0, maxUrlLength)}...`;
+    }
 
-    // Sanitize the HTML to prevent XSS
-    return this.sanitizer.bypassSecurityTrustHtml(linkedText);
+    // Show some of the path if there is space left after protocol, domain and "..."
+    const base = `${parsed.protocol}//${parsed.hostname}`;
+    const remainingSpace = maxUrlLength - base.length - 3;
+    const path = parsed.pathname + parsed.search + parsed.hash;
+    return `${base}${remainingSpace > 5 ? path.substring(0, remainingSpace) : ''}...`;
+  }
+
+  private escape(text: string): string {
+    return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 }
