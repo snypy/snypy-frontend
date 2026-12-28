@@ -188,7 +188,9 @@ export function apiConfigFactory(): Configuration {
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
     RouterModule.forRoot(appRoutes, {}),
-    NgxsModule.forRoot([ScopeState, LanguageState, LabelState, SnippetState, TeamState]),
+    NgxsModule.forRoot([ScopeState, LanguageState, LabelState, SnippetState, TeamState], {
+      compatibility: { strictContentSecurityPolicy: true },
+    }),
     NgxsSelectSnapshotModule.forRoot(),
     NgxsReduxDevtoolsPluginModule.forRoot(),
     ServicesModule.forRoot(),
