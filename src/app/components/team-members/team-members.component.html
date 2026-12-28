@@ -18,7 +18,7 @@
     <span
       class="icon remove-button"
       (click)="deleteMember(member)"
-      *appPerm="'canDeleteTeamMember'; args: [currentUserTeamMembership]; else: noDeleteMember"
+      *appPerm="'canDeleteTeamMember'; args: [currentUserTeamMembership]; else noDeleteMember"
     >
       <fa-icon icon="user" size="sm"></fa-icon>
     </span>
@@ -33,7 +33,7 @@
     <span
       class="badge badge-primary badge-pill badge-hover"
       (click)="editMember(member)"
-      *appPerm="'canEditTeamMember'; args: [currentUserTeamMembership]; else: noEditMember"
+      *appPerm="'canEditTeamMember'; args: [currentUserTeamMembership]; else noEditMember"
     >
       {{ member.snippet_count }}
     </span>
