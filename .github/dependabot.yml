@@ -7,6 +7,9 @@ updates:
     time: "04:00"
     timezone: Europe/Vienna
   open-pull-requests-limit: 99
+  # Give the registry time to remove malicious releases. Security updates are not delayed.
+  cooldown:
+    default-days: 7
   groups:
     angular-eslint:
       patterns:

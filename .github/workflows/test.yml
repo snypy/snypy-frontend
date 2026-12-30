@@ -3,8 +3,7 @@ name: Test and Build
 on: [push, pull_request]
 
 permissions:
-  pull-requests: write
-  contents: write
+  contents: read
 
 jobs:
   lint:
@@ -16,9 +15,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install dependencies
-        run: npm install --legacy-peer-deps
-        env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm ci --legacy-peer-deps
       - name: Run linter
         run: npm run lint
 
@@ -31,9 +28,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install dependencies
-        run: npm install --legacy-peer-deps
-        env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm ci --legacy-peer-deps
       - name: Run test with coverage
         run: npm run coverage
       - name: Codecov
@@ -48,9 +43,7 @@ jobs:
         with:
           node-version: "22"
       - name: Install dependencies
-        run: npm install --legacy-peer-deps
-        env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm ci --legacy-peer-deps
       - name: Build project
         run: npm run build
         env:
@@ -62,17 +55,25 @@ jobs:
           path: dist/
 
   dependabot-automerge:
-    if: ${{ github.event_name == 'pull_request' && github.actor == 'dependabot[bot]' }}
+    if: ${{ github.event_name == 'pull_request' && github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' }}
     needs: 
       - lint
       - test
       - build
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: write
     steps:
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@21025c705c08248db411dc16f3619e6b5f9ea21a # v2.5.0
       # Merge directly: lint/test/build already passed via `needs`. `--auto` falls back to
       # GitHub auto-merge when the PR is not CLEAN (e.g. master moved during CI), which this
       # repo does not allow, so the job failed and the PR stayed open.
       - name: Merge Dependabot PR
+        # Major updates need a review
+        if: ${{ steps.metadata.outputs.update-type != 'version-update:semver-major' }}
         run: gh pr merge --merge --match-head-commit "$HEAD_SHA" "$PR_URL"
         env:
           PR_URL: ${{github.event.pull_request.html_url}}
