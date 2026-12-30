@@ -5,5 +5,6 @@
 
 export const environment = {
   production: false,
-  basePath: 'https://api.snypy.com/',
+  // A development build talks to a local API, see snypy-docker's dev override
+  basePath: 'http://localhost:8000',
 };
