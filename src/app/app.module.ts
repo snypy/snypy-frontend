@@ -190,7 +190,7 @@ export function apiConfigFactory(): Configuration {
     RouterModule.forRoot(appRoutes, {}),
     NgxsModule.forRoot([ScopeState, LanguageState, LabelState, SnippetState, TeamState]),
     NgxsSelectSnapshotModule.forRoot(),
-    NgxsReduxDevtoolsPluginModule.forRoot(),
+    NgxsReduxDevtoolsPluginModule.forRoot({ disabled: environment.production }),
     ServicesModule.forRoot(),
     MarkdownModule.forRoot(),
     ClipboardModule,
