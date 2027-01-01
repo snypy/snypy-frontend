@@ -9,7 +9,6 @@
     "test": "ng test --watch=false",
     "coverage": "ng test --code-coverage --watch=false",
     "lint": "ng lint",
-    "e2e": "ng e2e",
     "postinstall": "node helpers/version.js"
   },
   "private": true,
@@ -74,7 +73,6 @@
     "@ngx-formly/schematics": "^11.4.1",
     "@ngxs/devtools-plugin": "^22.0.0",
     "@types/jasmine": "~7.0.0",
-    "@types/jasminewd2": "~2.0.13",
     "@types/node": "^26.6.12",
     "@typescript-eslint/eslint-plugin": "^8.77.0",
     "@typescript-eslint/parser": "^8.79.0",
@@ -85,15 +83,12 @@
     "git-describe": "^4.1.1",
     "istanbul-lib-instrument": "^6.0.3",
     "jasmine-core": "~6.3.0",
-    "jasmine-spec-reporter": "~7.0.0",
     "karma": "^6.4.4",
     "karma-chrome-launcher": "~3.2.0",
     "karma-coverage-istanbul-reporter": "~3.0.2",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "^2.3.0",
-    "prettier": "^3.9.10",
-    "protractor": "~7.0.0",
-    "ts-node": "^10.9.2",
+    "prettier": "^3.10.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0"
   },
@@ -105,6 +100,9 @@
       "@angular/core": "$@angular/core",
       "@angular/common": "$@angular/common",
       "@angular/platform-browser": "$@angular/platform-browser"
+    },
+    "monaco-editor": {
+      "dompurify": "^3.4.19"
     }
   }
 }
